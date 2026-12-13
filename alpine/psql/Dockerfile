@@ -1,5 +1,5 @@
 # Use the official Alpine image as a base
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Install the PostgreSQL client
 RUN apk --no-cache add postgresql-client
