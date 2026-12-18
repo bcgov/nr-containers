@@ -239,6 +239,21 @@
         "ghcr.io/oracle/oraclelinux"
       ],
       "allowedVersions": "/^8([.-]|$)/"
+    },
+    {
+      "description": "Digest-pinned base image caches: bump by hand so each published tag keeps matching the upstream digest it pins",
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchFileNames": [
+        "alpine/base/3/**",
+        "caddy/2/**",
+        "flyway/9/**",
+        "node/22/**",
+        "postgis/16-alpine/**",
+        "ubi9/nodejs-22/9/**"
+      ],
+      "enabled": false
     }
   ]
 }
