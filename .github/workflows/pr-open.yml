@@ -53,7 +53,9 @@ jobs:
       - name: Get tag
         id: tag
         run: |
-          TAG=$(grep '^FROM' ${{ matrix.package }}/${{ matrix.major_tag }}/Dockerfile | cut -d':' -f2)
+          TAG=$(awk '/^FROM / {print $2; exit}' "${{ matrix.package }}/${{ matrix.major_tag }}/Dockerfile")
+          TAG=${TAG%@*}
+          TAG=${TAG##*:}
           echo "full_tag=${TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Build or import
