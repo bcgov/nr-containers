@@ -1,0 +1,2 @@
+# caddy:2.8.4-alpine as of 2026-09-15
+FROM caddy:2.8.4-alpine@sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17

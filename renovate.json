@@ -2,14 +2,34 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Presets from https://github.com/bcgov/renovate-config",
   "extends": [
-    "github>bcgov/renovate-config#2026.10.29"
+    "github>bcgov/renovate-config#2026.10.29",
+    "helpers:pinGitHubActionDigests"
   ],
+  "minimumReleaseAge": "7 days",
   "packageRules": [
     {
+      "description": "Pin base images to digests so a re-pushed or hijacked tag cannot change what we build",
       "matchManagers": [
         "dockerfile"
       ],
-      "pinDigests": false
+      "pinDigests": true
+    },
+    {
+      "description": "Pin Docker images in GitHub Actions container: fields too. The helpers:pinGitHubActionDigests preset only covers actions and reusable workflows.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchDatasources": [
+        "docker"
+      ],
+      "pinDigests": true
+    },
+    {
+      "description": "Do not delay the initial pin: it freezes what the tag already resolves to. Later version and digest updates still wait for minimumReleaseAge.",
+      "matchUpdateTypes": [
+        "pinDigest"
+      ],
+      "minimumReleaseAge": null
     },
     {
       "description": "Block major Dockerfile updates. Added in #204 after #201 automerged major base bumps; kept as a repo-wide backstop. Versioned-folder locks below also block folder-crossing minors (e.g. python 3.14 to 3.15).",
@@ -239,6 +259,21 @@
         "ghcr.io/oracle/oraclelinux"
       ],
       "allowedVersions": "/^8([.-]|$)/"
+    },
+    {
+      "description": "Owned by the nr-compliance-enforcement team. Digest-pinned base image caches: bump by hand so each published tag keeps matching the upstream digest it pins and we prevent unexpected bugs from base image bumps",
+      "matchManagers": [
+        "dockerfile"
+      ],
+      "matchFileNames": [
+        "alpine/base/3/**",
+        "caddy/2/**",
+        "flyway/9/**",
+        "node/22/**",
+        "postgis/16-alpine/**",
+        "ubi9/nodejs-22/9/**"
+      ],
+      "enabled": false
     }
   ]
 }
