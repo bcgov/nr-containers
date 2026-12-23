@@ -57,7 +57,7 @@ jobs:
           echo "full_tag=${TAG}" >> "$GITHUB_OUTPUT"
 
       - name: Build or import
-        uses: bcgov/actions/builder@32a9fac5afe745cca5b5ea52daf84261eaadf4b4 # v0.17.1
+        uses: bcgov/actions/builder@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
         with:
           context: ${{ matrix.package }}/${{ matrix.major_tag }}
           file: ${{ matrix.package }}/${{ matrix.major_tag }}/Dockerfile
@@ -253,6 +253,6 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 1
     steps:
-      - uses: bcgov/actions/workflow-results@32a9fac5afe745cca5b5ea52daf84261eaadf4b4 # v0.17.1
+      - uses: bcgov/actions/workflow-results@4e1b94f9b87caa951ea18ff325024fd144b97c12 # v1.0.0
         with:
           needs: ${{ toJson(needs) }}
