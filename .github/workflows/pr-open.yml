@@ -228,6 +228,8 @@ jobs:
   # when running as an OpenShift-style random non-root UID (no home directory).
   alembic-login-path:
     name: alembic Login PATH
+    needs: [checks]
+    if: contains(needs.checks.outputs.json, '"alembic"')
     runs-on:
       group: bcgov-azure-lz-live-github-managed-runners # GitHub Managed Runners injected into an Azure VNet
     timeout-minutes: 10
