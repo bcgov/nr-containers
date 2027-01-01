@@ -16,6 +16,7 @@ jobs:
     name: Dockerfile Checks
     outputs:
       json: ${{ steps.dockerfiles.outputs.json }}
+      fakeuid: ${{ steps.fakeuid.outputs.changed }}
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7
@@ -31,6 +32,16 @@ jobs:
           echo "json=${json}"
           if [ "${json}" != "[]" ]; then
             echo "json=${json}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check fakeuid inputs
+        id: fakeuid
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if git diff --name-only --no-renames "origin/${DEFAULT_BRANCH}" HEAD             | grep -qE '^(oracle-free/23/(build-fakeuid\.sh|fakeuid\.c)|\.github/scripts/fakeuid-probe\.c)$'; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
   # https://github.com/bcgov/actions/tree/main/builder
@@ -140,6 +151,8 @@ jobs:
   # stat entry point it wraps (and coreutils stat, which uses statx) reports 54321-owned files as the caller's
   fakeuid:
     name: fakeuid Shim
+    needs: [checks]
+    if: needs.checks.outputs.fakeuid == 'true'
     runs-on: ubuntu-26.04
     container: ghcr.io/oracle/oraclelinux:8-slim
     timeout-minutes: 10
