@@ -43,7 +43,8 @@ jobs:
       contents: read
       id-token: write
       packages: write
-    runs-on: ubuntu-26.04
+    runs-on:
+      group: bcgov-azure-lz-live-github-managed-runners # GitHub Managed Runners injected into an Azure VNet
     strategy:
       matrix:
         include: ${{ fromJSON(needs.checks.outputs.json) }}
@@ -229,7 +230,8 @@ jobs:
     name: alembic Login PATH
     needs: [checks]
     if: contains(needs.checks.outputs.json, '"alembic"')
-    runs-on: ubuntu-26.04
+    runs-on:
+      group: bcgov-azure-lz-live-github-managed-runners # GitHub Managed Runners injected into an Azure VNet
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
