@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           changed=$(git diff --name-only --no-renames "origin/${DEFAULT_BRANCH}" HEAD)
-          if printf '%s\n' "${changed}" | grep -qE '^(oracle-free/23/(build-fakeuid\.sh|fakeuid\.c)|\.github/scripts/fakeuid-probe\.c)$'; then
+          if grep -qE '^(oracle-free/23/(build-fakeuid\.sh|fakeuid\.c)|\.github/scripts/fakeuid-probe\.c)$' <<< "${changed}"; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
